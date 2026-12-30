@@ -1,6 +1,22 @@
 # 量化研究证伪方法论
 
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/) [![Examples CI](https://github.com/DemaciaForge/quant-research-methodology/actions/workflows/examples.yml/badge.svg)](https://github.com/DemaciaForge/quant-research-methodology/actions/workflows/examples.yml)
+
 本仓库公开研究的证伪框架，包括预注册、历史否决、蒙特卡洛零模型、功效模拟和归档纪律。所有示例都使用现场生成的无量纲合成分数。
+
+This repository presents a falsification framework for quantitative research. It covers initial hypothesis checks, preregistration, historical rejection, power simulation, and forward paper evaluation. Reproducible examples demonstrate Monte Carlo null models and weekly cluster bootstrap using locally generated, dimensionless synthetic scores. Blank templates support consistent decision-making and archival discipline.
+
+## 目录
+
+- [为什么回测好看不算数](#为什么回测好看不算数)
+- [四道关流程](#四道关流程)
+  - [第一关：阶段 0 证伪](#第一关阶段-0-证伪)
+  - [冻结预注册](#冻结预注册)
+  - [第二关：历史否决](#第二关历史否决)
+  - [第三关：功效模拟](#第三关功效模拟)
+  - [第四关：前向纸面](#第四关前向纸面)
+- [一键运行合成示例](#一键运行合成示例)
+- [模板与归档](#模板与归档)
 
 ## 为什么回测好看不算数
 
@@ -11,6 +27,19 @@
 ## 四道关流程
 
 冻结预注册是阶段 0 与正式检验之间的固定节点。四道关按以下次序执行。
+
+```mermaid
+flowchart TD
+    A{"第一关：阶段 0 证伪"} -->|通过| B["冻结预注册"]
+    B --> C{"第二关：历史否决"}
+    C -->|通过| D{"第三关：功效模拟"}
+    D -->|通过| E{"第四关：前向纸面"}
+    E -->|通过| G["完成判定并归档"]
+    A -->|否决或未判定| F["停止该版本并归档"]
+    C -->|否决或未判定| F
+    D -->|否决或未判定| F
+    E -->|否决或未判定| F
+```
 
 | 顺序 | 步骤 | 允许继续的条件 |
 | --- | --- | --- |
